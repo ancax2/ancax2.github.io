@@ -74,3 +74,27 @@
     sections.forEach((section) => spy.observe(section));
   }
 })();
+
+(() => {
+  if (!document.documentElement.classList.contains("iphone-safari")) return;
+
+  const rail = document.querySelector(".rail");
+  if (!rail) return;
+
+  const mobile = window.matchMedia("(max-width: 960px)");
+  const edgeGap = 16;
+
+  const updateRailPin = () => {
+    if (!mobile.matches) {
+      rail.classList.remove("is-clear-of-bottom");
+      return;
+    }
+    const clearOfBottom = rail.getBoundingClientRect().bottom < window.innerHeight - edgeGap;
+    rail.classList.toggle("is-clear-of-bottom", clearOfBottom);
+  };
+
+  updateRailPin();
+  window.addEventListener("scroll", updateRailPin, { passive: true });
+  window.addEventListener("resize", updateRailPin);
+  if (mobile.addEventListener) mobile.addEventListener("change", updateRailPin);
+})();

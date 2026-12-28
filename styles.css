@@ -129,6 +129,18 @@ body {
   html.iphone-safari main {
     padding-bottom: calc(2.6rem + env(safe-area-inset-bottom, 0px));
   }
+
+  /* At the top of the page the section links sit on the bottom edge.
+     Safari treats a sticky bar there as a bottom bar and paints a solid
+     band behind its controls. Keep the links in normal flow until they
+     have moved up, then let them stick to the top as before. */
+  html.iphone-safari .rail {
+    position: relative;
+  }
+
+  html.iphone-safari .rail.is-clear-of-bottom {
+    position: sticky;
+  }
 }
 
 ::selection {
