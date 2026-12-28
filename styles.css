@@ -91,6 +91,30 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* iPhone Safari paints a solid toolbar from the canvas color.
+   Leave the canvas clear so the floating bar sits over the page.
+   The hero and sheet keep the same colors as every other browser. */
+@media screen {
+  html.iphone-safari,
+  html.iphone-safari body {
+    background-color: transparent;
+  }
+
+  html.iphone-safari .hero {
+    background: var(--pine-deep);
+  }
+
+  html.iphone-safari .shell {
+    background: var(--sheet);
+  }
+}
+
+@media screen and (min-width: 961px) {
+  html.iphone-safari .shell {
+    box-shadow: 0 0 0 100vmax var(--bg);
+  }
+}
+
 ::selection {
   background: #d5e3db;
   color: var(--ink);
@@ -866,6 +890,8 @@ h3 {
 }
 
 @media print {
+  html.iphone-safari,
+  html.iphone-safari body,
   body {
     background: white;
     font-size: 11pt;
