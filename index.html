@@ -14,6 +14,10 @@
       var isSafari = /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|YaBrowser/.test(ua);
       if (isIPhone && isSafari) {
         document.documentElement.classList.add("iphone-safari");
+        var viewport = document.querySelector('meta[name="viewport"]');
+        if (viewport) {
+          viewport.setAttribute("content", "width=device-width, initial-scale=1, viewport-fit=cover");
+        }
       }
     })();
   </script>
