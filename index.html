@@ -7,6 +7,16 @@
   <meta name="description" content="Juan Rivera is a software developer and AI quality specialist in Bogotá, Colombia. Full-stack development, AI QA, and LLM evaluation.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#10241f">
+  <script>
+    (function () {
+      var ua = window.navigator.userAgent || "";
+      var isIPhone = /iPhone/.test(ua);
+      var isSafari = /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|YaBrowser/.test(ua);
+      if (isIPhone && isSafari) {
+        document.documentElement.classList.add("iphone-safari");
+      }
+    })();
+  </script>
   <link rel="canonical" href="https://ancax2.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Juan Rivera — Software Developer | AI QA &amp; LLM Evaluation">
